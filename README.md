@@ -20,8 +20,12 @@ Click any file below and hit **Download raw file**, or open it in Microsoft Word
 | **Internship (No Experience)** | [`templates/docx/Internship-Resume-Template-No-Experience.docx`](templates/docx/Internship-Resume-Template-No-Experience.docx) | Undergrads using coursework, projects & campus orgs |
 | **Academic CV (PhD Application)** | [`templates/docx/Academic-CV-Template-PhD-Application.docx`](templates/docx/Academic-CV-Template-PhD-Application.docx) | Graduate school, PhD & research positions |
 | **Canadian Format Resume** | [`templates/docx/Canadian-Resume-Template-Classic.docx`](templates/docx/Canadian-Resume-Template-Classic.docx) | Toronto / Vancouver / Montréal / Ottawa norms (no photo, no SIN) |
+| **Registered Nurse (RN)** | [`templates/docx/Nursing-Resume-Template-Registered-Nurse.docx`](templates/docx/Nursing-Resume-Template-Registered-Nurse.docx) | Med-Surg / Telemetry RNs (licensure, ratios, EHRs up top) |
+| **IT Project Manager (PMP)** | [`templates/docx/Project-Manager-Resume-Template-IT-Tech.docx`](templates/docx/Project-Manager-Resume-Template-IT-Tech.docx) | Cloud/ERP migrations, budgets, RAID & delivery outcomes |
+| **Data Analyst (Entry-Level)** | [`templates/docx/Data-Analyst-Resume-Template-Entry-Level.docx`](templates/docx/Data-Analyst-Resume-Template-Entry-Level.docx) | SQL, Python/pandas, Tableau & analytics portfolio projects |
+| **Career Change (Hybrid)** | [`templates/docx/Career-Change-Resume-Template-Hybrid.docx`](templates/docx/Career-Change-Resume-Template-Hybrid.docx) | Transferable capabilities + clean chronological work history |
 
-Want all 20+ editable `.docx` tracks (including Full-Stack, UK CV, Cover Letters, and References Pages) or a browser editor that exports a real watermark-free PDF with no sign-up?
+Want all 30+ editable `.docx` tracks (including Full-Stack, UK CV, Travel ICU Nurse, Agile PM, Senior BI, Cover Letters, and References Pages) or a browser editor where you can edit without signing up and export a watermark-free PDF with a free account?
 - **All Free Word `.docx` Packs (No Sign-Up)**: [prismresume.com/templates/free-download](https://prismresume.com/templates/free-download)
 - **Software Engineer `.docx` Pack**: [prismresume.com/templates/free-download/software-engineer-resume](https://prismresume.com/templates/free-download/software-engineer-resume)
 - **ATS Single-Column `.docx` Pack**: [prismresume.com/templates/free-download/ats-resume-template](https://prismresume.com/templates/free-download/ats-resume-template)
@@ -54,7 +58,7 @@ Clean ASCII layouts for legacy application portals that strip formatting:
 
 If you prefer not to fight Word margins or want to sanity-check an exported PDF before applying:
 
-- **Paste Plain Text / Markdown → Clean PDF**: [prismresume.com/paste](https://prismresume.com/paste) (no sign-up, real text-selectable PDF)
+- **Paste Plain Text / Markdown → Formatted Resume**: [prismresume.com/paste](https://prismresume.com/paste) (edit & switch templates without an account; free account includes starter watermark-free PDF export)
 - **Check Formatting & Weak Bullets**: [prismresume.com/check](https://prismresume.com/check) (upload PDF or paste text, no sign-up)
 - **Convert PDF Resume to Clean Plain Text**: [prismresume.com/resume-to-plain-text](https://prismresume.com/resume-to-plain-text) (runs in browser, verify ATS reading order)
 - **Fit 1.2 Pages Onto One Page**: [prismresume.com/one-page-resume](https://prismresume.com/one-page-resume)
