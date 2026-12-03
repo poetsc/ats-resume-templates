@@ -19,6 +19,7 @@ Click any file below and hit **Download raw file**, or open it in Microsoft Word
 | **Software Engineer (Backend)** | [`templates/docx/Software-Engineer-Resume-Template-Backend.docx`](templates/docx/Software-Engineer-Resume-Template-Backend.docx) | Experienced backend / distributed systems engineers |
 | **Internship (No Experience)** | [`templates/docx/Internship-Resume-Template-No-Experience.docx`](templates/docx/Internship-Resume-Template-No-Experience.docx) | Undergrads using coursework, projects & campus orgs |
 | **Academic CV (PhD Application)** | [`templates/docx/Academic-CV-Template-PhD-Application.docx`](templates/docx/Academic-CV-Template-PhD-Application.docx) | Graduate school, PhD & research positions |
+| **Academic CV (Postdoc / Faculty)** | [`templates/docx/Academic-CV-Template-Postdoc.docx`](templates/docx/Academic-CV-Template-Postdoc.docx) | Postdoctoral fellowships, grants, publications & teaching |
 | **Canadian Format Resume** | [`templates/docx/Canadian-Resume-Template-Classic.docx`](templates/docx/Canadian-Resume-Template-Classic.docx) | Toronto / Vancouver / Montréal / Ottawa norms (no photo, no SIN) |
 | **Registered Nurse (RN)** | [`templates/docx/Nursing-Resume-Template-Registered-Nurse.docx`](templates/docx/Nursing-Resume-Template-Registered-Nurse.docx) | Med-Surg / Telemetry RNs (licensure, ratios, EHRs up top) |
 | **IT Project Manager (PMP)** | [`templates/docx/Project-Manager-Resume-Template-IT-Tech.docx`](templates/docx/Project-Manager-Resume-Template-IT-Tech.docx) | Cloud/ERP migrations, budgets, RAID & delivery outcomes |
@@ -38,6 +39,7 @@ Ideal for developers who keep their resume in Git:
 - [`templates/markdown/ats-classic.md`](templates/markdown/ats-classic.md)
 - [`templates/markdown/new-grad-internship.md`](templates/markdown/new-grad-internship.md)
 - [`templates/markdown/academic-cv.md`](templates/markdown/academic-cv.md)
+- [`templates/markdown/bilingual-swe-zh-en.md`](templates/markdown/bilingual-swe-zh-en.md) *(Chinese / English bilingual SWE template)*
 
 ### 3. Plain-Text Templates (`.txt`)
 
