@@ -25,6 +25,10 @@ Click any file below and hit **Download raw file**, or open it in Microsoft Word
 | **IT Project Manager (PMP)** | [`templates/docx/Project-Manager-Resume-Template-IT-Tech.docx`](templates/docx/Project-Manager-Resume-Template-IT-Tech.docx) | Cloud/ERP migrations, budgets, RAID & delivery outcomes |
 | **Data Analyst (Entry-Level)** | [`templates/docx/Data-Analyst-Resume-Template-Entry-Level.docx`](templates/docx/Data-Analyst-Resume-Template-Entry-Level.docx) | SQL, Python/pandas, Tableau & analytics portfolio projects |
 | **Career Change (Hybrid)** | [`templates/docx/Career-Change-Resume-Template-Hybrid.docx`](templates/docx/Career-Change-Resume-Template-Hybrid.docx) | Transferable capabilities + clean chronological work history |
+| **Australian Resume (A4)** | [`templates/docx/Australian-Resume-Template-Classic.docx`](templates/docx/Australian-Resume-Template-Classic.docx) | Melbourne / Sydney / Brisbane norms (A4, Australian English, no photo/DOB) |
+| **Finance (FP&A Analyst)** | [`templates/docx/Finance-Resume-Template-Financial-Analyst.docx`](templates/docx/Finance-Resume-Template-Financial-Analyst.docx) | Corporate FP&A, 3-statement modeling, P&L & EBITDA variance |
+| **Marketing (Digital Growth)** | [`templates/docx/Marketing-Resume-Template-Digital-Growth.docx`](templates/docx/Marketing-Resume-Template-Digital-Growth.docx) | Paid acquisition, CAC/ROAS, landing-page A/B testing & lifecycle |
+| **Teacher (Elementary K–6)** | [`templates/docx/Teacher-Resume-Template-Elementary.docx`](templates/docx/Teacher-Resume-Template-Elementary.docx) | State licensure, literacy benchmarks, IEP/504 & PBIS outcomes |
 
 Want all 30+ editable `.docx` tracks (including Full-Stack, UK CV, Travel ICU Nurse, Agile PM, Senior BI, Cover Letters, and References Pages) or a browser editor where you can edit without signing up and export a watermark-free PDF with a free account?
 - **All Free Word `.docx` Packs (No Sign-Up)**: [prismresume.com/templates/free-download](https://prismresume.com/templates/free-download)
