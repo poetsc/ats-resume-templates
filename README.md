@@ -29,8 +29,12 @@ Click any file below and hit **Download raw file**, or open it in Microsoft Word
 | **Finance (FP&A Analyst)** | [`templates/docx/Finance-Resume-Template-Financial-Analyst.docx`](templates/docx/Finance-Resume-Template-Financial-Analyst.docx) | Corporate FP&A, 3-statement modeling, P&L & EBITDA variance |
 | **Marketing (Digital Growth)** | [`templates/docx/Marketing-Resume-Template-Digital-Growth.docx`](templates/docx/Marketing-Resume-Template-Digital-Growth.docx) | Paid acquisition, CAC/ROAS, landing-page A/B testing & lifecycle |
 | **Teacher (Elementary K–6)** | [`templates/docx/Teacher-Resume-Template-Elementary.docx`](templates/docx/Teacher-Resume-Template-Elementary.docx) | State licensure, literacy benchmarks, IEP/504 & PBIS outcomes |
+| **Sales (SaaS Account Executive)** | [`templates/docx/Sales-Resume-Template-Account-Executive.docx`](templates/docx/Sales-Resume-Template-Account-Executive.docx) | B2B SaaS quota attainment, ARR closed, pipeline & MEDDPICC |
+| **Customer Success Manager (SaaS)** | [`templates/docx/Customer-Service-Resume-Template-Customer-Success.docx`](templates/docx/Customer-Service-Resume-Template-Customer-Success.docx) | Managed ARR book, NRR/GRR retention, onboarding & Gainsight |
+| **UX / Product Designer** | [`templates/docx/UX-Designer-Resume-Template-Product-Designer.docx`](templates/docx/UX-Designer-Resume-Template-Product-Designer.docx) | ATS-safe single-column UX resume with portfolio link, Figma & metrics |
+| **Mechanical Engineer (EIT)** | [`templates/docx/Engineering-Resume-Template-Mechanical.docx`](templates/docx/Engineering-Resume-Template-Mechanical.docx) | SolidWorks CAD, ASME Y14.5 GD&T, ANSYS FEA, DFM & BOM savings |
 
-Want all 30+ editable `.docx` tracks (including Full-Stack, UK CV, Travel ICU Nurse, Agile PM, Senior BI, Cover Letters, and References Pages) or a browser editor where you can edit without signing up and export a watermark-free PDF with a free account?
+Want all 50+ editable `.docx` tracks (including Full-Stack, UK CV, Travel ICU Nurse, Agile PM, Senior BI, SDR/BDR, Support Specialist, UX Researcher, Electrical/Civil PE, Cover Letters, and References Pages) or a browser editor where you can edit without signing up and export a watermark-free PDF with a free account?
 - **All Free Word `.docx` Packs (No Sign-Up)**: [prismresume.com/templates/free-download](https://prismresume.com/templates/free-download)
 - **Software Engineer `.docx` Pack**: [prismresume.com/templates/free-download/software-engineer-resume](https://prismresume.com/templates/free-download/software-engineer-resume)
 - **ATS Single-Column `.docx` Pack**: [prismresume.com/templates/free-download/ats-resume-template](https://prismresume.com/templates/free-download/ats-resume-template)
