@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free ATS Resume Bullet Checker &amp; 19 MIT Word (.docx) Templates</title>
+  <meta name="description" content="Paste your resume bullets for a 1-second local ATS &amp; weak-verb audit, run a 60-second formatting checklist, and download 19 MIT-licensed single-column Word (.docx) resume templates with zero sign-up." />
+  <link rel="canonical" href="https://poetsc.github.io/ats-resume-templates/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free ATS Resume Bullet Checker &amp; 19 MIT Word (.docx) Templates" />
+  <meta property="og:description" content="100% browser-local resume bullet linter, 60-second ATS formatting audit, and 19 free single-column .docx templates. MIT licensed, no sign-up." />
+  <meta property="og:url" content="https://poetsc.github.io/ats-resume-templates/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Free ATS Resume Bullet Checker & MIT Template Hub",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://poetsc.github.io/ats-resume-templates/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "license": "https://opensource.org/licenses/MIT",
+    "description": "Browser-local ATS resume bullet linter, 60-second formatting checklist, and 19 free single-column Word (.docx) resume templates."
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf8f4;
+      --paper: #ffffff;
+      --ink: #1c2430;
+      --muted: #526071;
+      --border: #e3dfd7;
+      --brand: #1d4ed8;
+      --brand-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      accent-color: var(--brand);
+    }
+
+    a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #f3f1ec; border-color: #cfc9bd; }
+    .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+    .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
+
+    section.card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    section.card h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 165px;
+      padding: 12px 14px;
+      border: 1px solid #d1ccc2;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #fcfbf9;
+      resize: vertical;
+    }
+    textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; background: #fff; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .status-msg {
+      font-size: 13px;
+      color: var(--ok);
+      font-weight: 500;
+      margin-left: auto;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fcfbf9;
+    }
+    .metric .label { font-size: 12px; color: var(--muted); }
+    .metric .val { font-size: 24px; font-weight: 700; margin-top: 2px; }
+    .val.good { color: var(--ok); }
+    .val.warn { color: var(--warn); }
+    .val.bad { color: var(--bad); }
+
+    .bullet-list { display: flex; flex-direction: column; gap: 10px; }
+    .bullet-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ok);
+      border-radius: 8px;
+      padding: 11px 14px;
+      background: #ffffff;
+    }
+    .bullet-item.has-warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .bullet-item.has-bad { border-left-color: var(--bad); background: var(--bad-soft); }
+    .bullet-text { font-size: 14px; margin: 0 0 6px; word-break: break-word; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .tag-bad { background: #fee2e2; color: var(--bad); border-color: #fecaca; }
+    .tag-warn { background: #fef3c7; color: var(--warn); border-color: #fde68a; }
+    .tag-ok { background: #dcfce7; color: var(--ok); border-color: #bbf7d0; }
+
+    .verb-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .verb-group {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fcfbf9;
+    }
+    .verb-group h3 { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .verb-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .verb-pill {
+      border: 1px solid #d5d0c7;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .verb-pill:hover { border-color: var(--brand); color: var(--brand); }
+
+    .checklist { display: flex; flex-direction: column; gap: 8px; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fcfbf9;
+    }
+    .check-row:hover { background: #f5f3ee; }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-row span { font-size: 14px; }
+
+    progress#atsProgress {
+      width: 100%;
+      height: 10px;
+      margin: 8px 0 14px;
+    }
+
+    @supports not (accent-color: #1d4ed8) {
+      .check-row { position: relative; padding-left: 36px; }
+      .check-row input[type="checkbox"] {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .check-row input[type="checkbox"] + span::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 11px;
+        width: 17px;
+        height: 17px;
+        border: 2px solid #9ca3af;
+        border-radius: 4px;
+        background: #fff;
+      }
+      .check-row input[type="checkbox"]:checked + span::before {
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .check-row input[type="checkbox"]:checked + span::after {
+        content: "✓";
+        position: absolute;
+        left: 14px;
+        top: 9px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 360px;
+      padding: 8px 12px;
+      border: 1px solid #d1ccc2;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      background: #fcfbf9;
+    }
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+    }
+    .tpl-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fcfbf9;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tpl-card strong { font-size: 14px; }
+    .tpl-card p { margin: 0; font-size: 12.5px; color: var(--muted); flex: 1; }
+    .tpl-card a { font-size: 13px; font-weight: 600; }
+
+    .cta-box {
+      background: var(--brand-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .cta-box h3 { margin: 0 0 4px; font-size: 16px; }
+    .cta-box p { margin: 0; font-size: 13.5px; color: #334155; max-width: 600px; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="eyebrow">MIT Licensed · 100% Browser-Local · Zero Sign-Up</span>
+      <h1>Free ATS Resume Bullet Checker &amp; 19 Word (.docx) Templates</h1>
+      <p class="subtitle">
+        Audit your resume bullets in 1 second for weak passive verbs, missing metrics, and fluff—everything stays in your browser.
+        Grab clean single-column MIT Word templates with zero paywalls.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#bullet-checker">Check My Bullets</a>
+        <a class="btn" href="#templates">19 Free .docx Templates</a>
+        <a class="btn" href="https://github.com/poetsc/ats-resume-templates" target="_blank" rel="noopener">GitHub Repo (MIT)</a>
+        <a class="btn" href="https://prismresume.com/check?utm_source=github_pages&utm_medium=en_ats_tool" target="_blank" rel="noopener">Full PDF Formatting Check ↗</a>
+      </div>
+    </header>
+
+    <section class="card" id="bullet-checker" aria-labelledby="checker-heading">
+      <h2 id="checker-heading">1. 1-Second Resume Bullet Linter</h2>
+      <p class="section-desc">Paste your experience or project bullets below (one per line). Runs locally in JavaScript—nothing is uploaded.</p>
+      <label for="bulletsInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Resume bullets input</label>
+      <textarea id="bulletsInput" spellcheck="false">- Responsible for maintaining backend microservices and helped with database migrations.
+- Participated in weekly sprint planning and worked on improving dashboard performance.
+- Cut p99 checkout API latency from 420ms to 85ms by adding Redis read-through caching and covering indexes across 3 Postgres tables.
+- Hard-working team player passionate about delivering scalable frontend features.</textarea>
+
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="runAuditBtn">Run Audit</button>
+        <button type="button" class="btn" id="copyReportBtn">Copy Markdown Audit</button>
+        <button type="button" class="btn" id="shareXBtn">Share Score on X</button>
+        <button type="button" class="btn" id="clearBtn">Clear</button>
+        <span class="status-msg" id="statusMsg" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="score-grid" aria-live="polite">
+        <div class="metric"><div class="label">Bullet Score</div><div class="val" id="scoreVal">--</div></div>
+        <div class="metric"><div class="label">Bullets Checked</div><div class="val" id="countVal">0</div></div>
+        <div class="metric"><div class="label">Weak / Passive Openers</div><div class="val" id="weakVal">0</div></div>
+        <div class="metric"><div class="label">Missing Metrics</div><div class="val" id="metricVal">0</div></div>
+      </div>
+
+      <div class="bullet-list" id="bulletResults"></div>
+    </section>
+
+    <section class="card" aria-labelledby="verbs-heading">
+      <h2 id="verbs-heading">2. 40 Strong Action Verbs (Click to Copy)</h2>
+      <p class="section-desc">Replace "Responsible for / Helped with / Worked on" with verbs that imply ownership and measurable outcomes.</p>
+      <div class="verb-groups" id="verbGroups"></div>
+    </section>
+
+    <section class="card" id="ats-checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">3. 60-Second ATS Formatting Self-Check</h2>
+      <p class="section-desc">Progress is saved automatically in your browser. Checked: <strong id="checkSummary">0 / 12</strong></p>
+      <progress id="atsProgress" max="12" value="0">0%</progress>
+      <div class="checklist" id="checklistContainer"></div>
+    </section>
+
+    <section class="card" id="templates" aria-labelledby="templates-heading">
+      <h2 id="templates-heading">4. 19 Free MIT-Licensed Word (.docx) Templates</h2>
+      <p class="section-desc">Single-column, realistic filled-in examples, no watermark, no sign-up. Direct download from GitHub.</p>
+      <label for="tplSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Filter templates</label>
+      <input type="search" id="tplSearch" class="search-input" placeholder="Filter by role (e.g. Software, Nurse, Data, PhD, Canada)..." />
+      <div class="tpl-grid" id="tplGrid"></div>
+    </section>
+
+    <aside class="cta-box" aria-label="Companion web tools">
+      <div>
+        <h3>Want to check an exported PDF or edit without fighting Word margins?</h3>
+        <p>
+          Try the companion no-sign-up tools at PrismResume: verify PDF text-layer reading order, convert plain text to a clean ATS layout, or download 50+ free Word packs.
+        </p>
+      </div>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://prismresume.com/check?utm_source=github_pages&utm_medium=en_ats_tool" target="_blank" rel="noopener">Free PDF ATS Check</a>
+        <a class="btn" href="https://prismresume.com/editor/guest?utm_source=github_pages&utm_medium=en_ats_tool" target="_blank" rel="noopener">Guest Editor (No Sign-Up)</a>
+        <a class="btn" href="https://prismresume.com/templates/free-download?utm_source=github_pages&utm_medium=en_ats_tool" target="_blank" rel="noopener">50+ Free .docx Packs</a>
+      </div>
+    </aside>
+
+    <footer>
+      Open-source under <a href="https://github.com/poetsc/ats-resume-templates/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> ·
+      Maintained by <a href="https://github.com/poetsc" target="_blank" rel="noopener">@poetsc</a> ·
+      <a href="https://prismresume.com/?utm_source=github_pages&utm_medium=en_ats_footer" target="_blank" rel="noopener">PrismResume</a>
+    </footer>
+  </main>
+
+  <script>
+    const WEAK_PHRASES = [
+      'responsible for', 'helped with', 'helped to', 'assisted with', 'assisted in',
+      'worked on', 'participated in', 'involved in', 'duties included', 'tasked with',
+      'handled', 'dealt with', 'supported', 'contributed to', 'aided in',
+      'was responsible', 'in charge of', 'familiar with', 'various', 'etc.'
+    ];
+    const BUZZWORDS = [
+      'hard-working', 'hardworking', 'team player', 'self-starter', 'synergy',
+      'passionate', 'go-getter', 'detail-oriented', 'results-driven',
+      'thought leader', 'rockstar', 'ninja'
+    ];
+    const METRIC_RE = /(\d+[%xX+]?|\$\d+|\d+\s?(ms|s|sec|min|hr|hrs|k|m|b|gb|tb|users|reqs|rps|qps|customers|teams|engineers|clients|projects|pages|hours|days|weeks|months))/i;
+
+    const VERB_GROUPS = {
+      'Engineering & Systems': ['Architected', 'Engineered', 'Automated', 'Migrated', 'Optimized', 'Refactored', 'Reduced', 'Eliminated', 'Scaled', 'Debugged'],
+      'Product & Growth': ['Launched', 'Shipped', 'Increased', 'Converted', 'Grew', 'Designed', 'Experimented', 'Validated', 'Prioritized', 'Streamlined'],
+      'Leadership & Delivery': ['Led', 'Owned', 'Directed', 'Mentored', 'Coordinated', 'Delivered', 'Negotiated', 'Spearheaded', 'Unblocked', 'Standardized'],
+      'Data & Research': ['Modeled', 'Analyzed', 'Benchmarked', 'Forecasted', 'Quantified', 'Published', 'Synthesized', 'Evaluated', 'Audited', 'Automated']
+    };
+
+    const CHECKLIST_ITEMS = [
+      'Single-column layout (no sidebars or invisible 2-column layout tables).',
+      'Select-All + Copy-Paste from exported PDF into Notepad reads cleanly top to bottom.',
+      'Contact info (email, phone, GitHub/LinkedIn) is in the main body, NOT inside a Word Header/Footer.',
+      'Standard section headings used: Experience, Projects, Education, Skills.',
+      'Filename follows FirstName-LastName-Role-Resume.pdf (no spaces or final_v3).',
+      'Dates follow one consistent format (e.g., May 2024 – Present) and right-aligned cleanly.',
+      'No skill progress bars, star ratings, photos (US/UK/CA/AU), or icon-only labels.',
+      'Every recent role has at least 2 bullets with concrete scope or quantified outcomes.',
+      'Past roles use past tense; current role uses present tense consistently.',
+      'Zero weak passive openers ("Responsible for", "Helped with", "Worked on").',
+      'Keywords from the target job description appear naturally in Skills and Experience.',
+      'Length fits 1 clean page (early/mid career) or 2 full pages (senior/academic CV) with zero orphan lines.'
+    ];
+
+    const TEMPLATES = [
+      { title: 'ATS Classic', file: 'ATS-Resume-Template-Classic.docx', desc: 'Operations, business, general corporate roles' },
+      { title: 'Software Engineer (New Grad)', file: 'Software-Engineer-Resume-Template-New-Grad.docx', desc: 'CS students & new grads (Education + Internship + Projects)' },
+      { title: 'Software Engineer (Backend)', file: 'Software-Engineer-Resume-Template-Backend.docx', desc: 'Experienced backend & distributed systems engineers' },
+      { title: 'Internship (No Experience)', file: 'Internship-Resume-Template-No-Experience.docx', desc: 'Undergrads using coursework, projects & campus orgs' },
+      { title: 'Academic CV (PhD Application)', file: 'Academic-CV-Template-PhD-Application.docx', desc: 'Graduate school, PhD & research positions' },
+      { title: 'Academic CV (Postdoc / Faculty)', file: 'Academic-CV-Template-Postdoc.docx', desc: 'Postdoctoral fellowships, grants, publications & teaching' },
+      { title: 'Canadian Format Resume', file: 'Canadian-Resume-Template-Classic.docx', desc: 'Toronto / Vancouver / Montréal norms (no photo, no SIN)' },
+      { title: 'Australian Resume (A4)', file: 'Australian-Resume-Template-Classic.docx', desc: 'Melbourne / Sydney norms (A4, Australian English)' },
+      { title: 'Data Analyst (Entry-Level)', file: 'Data-Analyst-Resume-Template-Entry-Level.docx', desc: 'SQL, Python/pandas, Tableau & analytics projects' },
+      { title: 'IT Project Manager (PMP)', file: 'Project-Manager-Resume-Template-IT-Tech.docx', desc: 'Cloud/ERP migrations, budgets, RAID & delivery outcomes' },
+      { title: 'UX / Product Designer', file: 'UX-Designer-Resume-Template-Product-Designer.docx', desc: 'ATS-safe single-column UX resume with portfolio & metrics' },
+      { title: 'Finance (FP&A Analyst)', file: 'Finance-Resume-Template-Financial-Analyst.docx', desc: 'Corporate FP&A, 3-statement modeling, P&L & EBITDA' },
+      { title: 'Marketing (Digital Growth)', file: 'Marketing-Resume-Template-Digital-Growth.docx', desc: 'Paid acquisition, CAC/ROAS, landing-page A/B testing' },
+      { title: 'Sales (SaaS Account Executive)', file: 'Sales-Resume-Template-Account-Executive.docx', desc: 'B2B SaaS quota attainment, ARR closed, pipeline' },
+      { title: 'Customer Success Manager', file: 'Customer-Service-Resume-Template-Customer-Success.docx', desc: 'Managed ARR book, NRR/GRR retention & onboarding' },
+      { title: 'Registered Nurse (RN)', file: 'Nursing-Resume-Template-Registered-Nurse.docx', desc: 'Med-Surg / Telemetry RNs (licensure, ratios, EHRs)' },
+      { title: 'Mechanical Engineer (EIT)', file: 'Engineering-Resume-Template-Mechanical.docx', desc: 'SolidWorks CAD, GD&T, ANSYS FEA & BOM savings' },
+      { title: 'Teacher (Elementary K–6)', file: 'Teacher-Resume-Template-Elementary.docx', desc: 'State licensure, literacy benchmarks, IEP/504' },
+      { title: 'Career Change (Hybrid)', file: 'Career-Change-Resume-Template-Hybrid.docx', desc: 'Transferable capabilities + chronological work history' }
+    ];
+
+    const RAW_BASE = 'https://github.com/poetsc/ats-resume-templates/raw/main/templates/docx/';
+    const statusMsg = document.getElementById('statusMsg');
+    let lastReportMd = '';
+    let lastScore = 0;
+
+    function flashStatus(msg) {
+      statusMsg.textContent = msg;
+      clearTimeout(flashStatus._t);
+      flashStatus._t = setTimeout(() => { statusMsg.textContent = ''; }, 2600);
+    }
+
+    function analyzeBullets() {
+      const raw = document.getElementById('bulletsInput').value;
+      const lines = raw.split(/\r?\n/).map(s => s.replace(/^\s*[-*•●▪]\s*/, '').trim()).filter(Boolean);
+      const resultsEl = document.getElementById('bulletResults');
+      resultsEl.replaceChildren();
+
+      if (!lines.length) {
+        document.getElementById('scoreVal').textContent = '--';
+        document.getElementById('countVal').textContent = '0';
+        document.getElementById('weakVal').textContent = '0';
+        document.getElementById('metricVal').textContent = '0';
+        lastReportMd = '';
+        return;
+      }
+
+      let totalScore = 0;
+      let weakCount = 0;
+      let noMetricCount = 0;
+      const mdLines = ['# Resume Bullet ATS Audit', ''];
+
+      lines.forEach((line, idx) => {
+        const lower = line.toLowerCase();
+        const words = line.split(/\s+/).filter(Boolean).length;
+        const foundWeak = WEAK_PHRASES.filter(p => lower.includes(p));
+        const foundBuzz = BUZZWORDS.filter(b => lower.includes(b));
+        const hasMetric = METRIC_RE.test(line);
+
+        let bScore = 100;
+        const issues = [];
+
+        if (foundWeak.length) {
+          weakCount++;
+          bScore -= 30;
+          issues.push({ type: 'bad', text: 'Weak phrase: ' + foundWeak.join(', ') });
+        }
+        if (foundBuzz.length) {
+          bScore -= 25;
+          issues.push({ type: 'bad', text: 'Vague buzzword: ' + foundBuzz.join(', ') });
+        }
+        if (!hasMetric) {
+          noMetricCount++;
+          bScore -= 25;
+          issues.push({ type: 'warn', text: 'No quantified metric (add %, $, ms, users, or scale)' });
+        }
+        if (words > 32) {
+          bScore -= 10;
+          issues.push({ type: 'warn', text: 'Long bullet (' + words + ' words — aim for 12–28)' });
+        } else if (words < 7) {
+          bScore -= 10;
+          issues.push({ type: 'warn', text: 'Too short (' + words + ' words — add context/outcome)' });
+        }
+        bScore = Math.max(0, bScore);
+        totalScore += bScore;
+
+        const item = document.createElement('div');
+        const hasBad = issues.some(i => i.type === 'bad');
+        const hasWarn = issues.some(i => i.type === 'warn');
+        item.className = 'bullet-item' + (hasBad ? ' has-bad' : hasWarn ? ' has-warn' : '');
+
+        const p = document.createElement('p');
+        p.className = 'bullet-text';
+        p.textContent = (idx + 1) + '. ' + line;
+        item.appendChild(p);
+
+        const tags = document.createElement('div');
+        tags.className = 'tags';
+        if (!issues.length) {
+          const ok = document.createElement('span');
+          ok.className = 'tag tag-ok';
+          ok.textContent = 'Strong action + metric (' + words + ' words)';
+          tags.appendChild(ok);
+          mdLines.push('- [PASS] ' + line);
+        } else {
+          issues.forEach(iss => {
+            const span = document.createElement('span');
+            span.className = 'tag ' + (iss.type === 'bad' ? 'tag-bad' : 'tag-warn');
+            span.textContent = iss.text;
+            tags.appendChild(span);
+          });
+          mdLines.push('- [FIX] ' + line + ' -> ' + issues.map(i => i.text).join('; '));
+        }
+        item.appendChild(tags);
+        resultsEl.appendChild(item);
+      });
+
+      const avg = Math.round(totalScore / lines.length);
+      lastScore = avg;
+      const scoreEl = document.getElementById('scoreVal');
+      scoreEl.textContent = avg + '/100';
+      scoreEl.className = 'val ' + (avg >= 80 ? 'good' : avg >= 55 ? 'warn' : 'bad');
+      document.getElementById('countVal').textContent = String(lines.length);
+      document.getElementById('weakVal').textContent = String(weakCount);
+      document.getElementById('metricVal').textContent = String(noMetricCount);
+
+      mdLines.splice(1, 0, `Overall Score: **${avg}/100** | Bullets: ${lines.length} | Weak Phrases: ${weakCount} | Missing Metrics: ${noMetricCount}`);
+      mdLines.push('', 'Audited locally via https://poetsc.github.io/ats-resume-templates/');
+      lastReportMd = mdLines.join('\n');
+    }
+
+    function renderVerbs() {
+      const container = document.getElementById('verbGroups');
+      Object.entries(VERB_GROUPS).forEach(([group, verbs]) => {
+        const box = document.createElement('div');
+        box.className = 'verb-group';
+        const h3 = document.createElement('h3');
+        h3.textContent = group;
+        box.appendChild(h3);
+        const pills = document.createElement('div');
+        pills.className = 'verb-pills';
+        verbs.forEach(v => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'verb-pill';
+          btn.textContent = v;
+          btn.addEventListener('click', () => {
+            navigator.clipboard?.writeText(v);
+            flashStatus('Copied verb: ' + v);
+          });
+          pills.appendChild(btn);
+        });
+        box.appendChild(pills);
+        container.appendChild(box);
+      });
+    }
+
+    function renderChecklist() {
+      const STORAGE_KEY = 'ats_en_checklist_v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
+      const container = document.getElementById('checklistContainer');
+      const progress = document.getElementById('atsProgress');
+      const summary = document.getElementById('checkSummary');
+
+      function updateProgress() {
+        const checked = Object.values(saved).filter(Boolean).length;
+        progress.value = checked;
+        summary.textContent = checked + ' / ' + CHECKLIST_ITEMS.length;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (_) {}
+      }
+
+      CHECKLIST_ITEMS.forEach((text, i) => {
+        const label = document.createElement('label');
+        label.className = 'check-row';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = Boolean(saved[i]);
+        cb.addEventListener('change', () => {
+          saved[i] = cb.checked;
+          updateProgress();
+        });
+        const span = document.createElement('span');
+        span.textContent = text;
+        label.appendChild(cb);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+      updateProgress();
+    }
+
+    function renderTemplates(filter = '') {
+      const grid = document.getElementById('tplGrid');
+      grid.replaceChildren();
+      const q = filter.trim().toLowerCase();
+      TEMPLATES.filter(t => !q || t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q)).forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'tpl-card';
+        const strong = document.createElement('strong');
+        strong.textContent = t.title;
+        const p = document.createElement('p');
+        p.textContent = t.desc;
+        const a = document.createElement('a');
+        a.href = RAW_BASE + encodeURIComponent(t.file);
+        a.textContent = 'Download .docx ↓';
+        a.setAttribute('download', t.file);
+        card.appendChild(strong);
+        card.appendChild(p);
+        card.appendChild(a);
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('runAuditBtn').addEventListener('click', analyzeBullets);
+    document.getElementById('bulletsInput').addEventListener('input', analyzeBullets);
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      document.getElementById('bulletsInput').value = '';
+      analyzeBullets();
+    });
+    document.getElementById('copyReportBtn').addEventListener('click', () => {
+      if (!lastReportMd) return;
+      navigator.clipboard?.writeText(lastReportMd);
+      flashStatus('Markdown audit copied to clipboard');
+    });
+    document.getElementById('shareXBtn').addEventListener('click', () => {
+      const text = `My resume bullets scored ${lastScore}/100 on this free, browser-local ATS bullet linter + 19 MIT Word (.docx) templates (no sign-up): https://poetsc.github.io/ats-resume-templates/`;
+      window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+    document.getElementById('tplSearch').addEventListener('input', (e) => renderTemplates(e.target.value));
+
+    renderVerbs();
+    renderChecklist();
+    renderTemplates();
+    analyzeBullets();
+  </script>
+</body>
+</html>

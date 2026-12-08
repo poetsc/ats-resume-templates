@@ -1,5 +1,7 @@
 # Free ATS-Friendly Resume Templates (DOCX, Markdown & Plain Text)
 
+> **Live Browser Tool (No Sign-Up, 100% Local)**: [Interactive ATS Bullet Linter, 60-Second Audit & 19 One-Click `.docx` Downloads →](https://poetsc.github.io/ats-resume-templates/)
+
 A clean, open-source collection of **single-column, ATS-safe resume templates** and practical formatting checklists — **no sign-up, no email wall, no watermark, MIT licensed**.
 
 Every template in this repository is a complete, realistic filled-in example (never a blank frame or lorem ipsum) built around linear top-to-bottom reading order so standard applicant tracking systems (Workday, Greenhouse, Lever, Taleo, iCIMS) and human recruiters read your text cleanly.
