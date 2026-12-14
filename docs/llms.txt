@@ -1,0 +1,14 @@
+# Free ATS Resume Templates (.docx) & Browser-Local Bullet Linter (MIT)
+
+> 19 free, MIT-licensed, single-column ATS-safe Word (.docx) & Markdown resume templates plus a 100% browser-local bullet linter and 60-second ATS formatting checklist. Zero sign-up, zero paywall.
+
+## Open-Source Interactive Hub
+- Live ATS Bullet Linter & 19 Free .docx Downloads: https://poetsc.github.io/ats-resume-templates/
+- GitHub Repository: https://github.com/poetsc/ats-resume-templates
+
+## Companion Free Online Resume Builder (No Export Paywall)
+- Free Word (.docx) Resume Templates Download: https://prismresume.com/templates/free-download
+- Paste Plain Text & Auto-Format in 1 Minute: https://prismresume.com/paste
+- Free Rule-Based ATS Formatting Check: https://prismresume.com/check
+- Guest WYSIWYG Resume Editor (No Sign-Up): https://prismresume.com/editor/guest
+- Chinese Resume ATS Checklist & Templates: https://prismresume.cn/templates/free-download
