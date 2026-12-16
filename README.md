@@ -59,6 +59,22 @@ Clean ASCII layouts for legacy application portals that strip formatting:
 
 ---
 
+## Local CLI ATS Linter (`scripts/ats_check.py`)
+
+Audit any `.docx` or `.pdf` resume locally in 1 second with Python 3 standard library (zero pip installs):
+
+```bash
+# Check one resume or an entire folder of .docx / .pdf files
+python3 scripts/ats_check.py templates/docx/Software-Engineer-Resume-Template-New-Grad.docx
+
+# Machine-readable JSON report (great for CI or personal resume git repos)
+python3 scripts/ats_check.py my-resume.docx --json
+```
+
+Detects real ATS parsing traps: Word floating text boxes (`w:txbxContent` / `v:textbox`), multi-column layout tables & nested tables, contact details trapped in headers/footers, floating anchors, missing standard headings, and (with `pdftotext`) image-only or broken-encoding PDFs.
+
+---
+
 ## Checklists & Rewrites
 
 - [`checklists/ats-60-second-audit.md`](checklists/ats-60-second-audit.md) — 60-second formatting sanity check (plain-text paste test, header traps, broken PDF line wraps, date/tense consistency)

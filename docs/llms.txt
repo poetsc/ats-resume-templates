@@ -2,8 +2,10 @@
 
 > 19 free, MIT-licensed, single-column ATS-safe Word (.docx) & Markdown resume templates plus a 100% browser-local bullet linter and 60-second ATS formatting checklist. Zero sign-up, zero paywall.
 
-## Open-Source Interactive Hub
+## Open-Source Interactive Hub & CLI
 - Live ATS Bullet Linter & 19 Free .docx Downloads: https://poetsc.github.io/ats-resume-templates/
+- Zero-Dependency Python CLI ATS Linter (`scripts/ats_check.py`): https://github.com/poetsc/ats-resume-templates/blob/main/scripts/ats_check.py
+- Structured ATS Pitfalls Dataset (JSONL, MIT): https://github.com/poetsc/ats-resume-templates/tree/main/dataset
 - GitHub Repository: https://github.com/poetsc/ats-resume-templates
 
 ## Companion Free Online Resume Builder (No Export Paywall)
