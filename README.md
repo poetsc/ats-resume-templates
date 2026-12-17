@@ -1,9 +1,12 @@
 # Free ATS-Friendly Resume Templates (DOCX, Markdown & Plain Text)
 
+[![DOI](https://zenodo.org/badge/github/1479071777.svg)](https://doi.org/10.5281/zenodo.25314655)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **Live Browser Tools (No Sign-Up, Free)**:
 > - [Interactive ATS Bullet Linter & 19 One-Click `.docx` Downloads (GitHub Pages) →](https://poetsc.github.io/ats-resume-templates/)
 > - [Hugging Face Space: Live ATS Resume Linter Demo →](https://huggingface.co/spaces/prismresume/ats-resume-linter)
-> - [Open MIT Datasets: Hugging Face](https://huggingface.co/datasets/prismresume/ats-resume-templates-benchmark) · [Kaggle](https://www.kaggle.com/datasets/prismresume/ats-resume-templates-and-parsing-benchmark)
+> - [Open MIT Datasets: Hugging Face](https://huggingface.co/datasets/prismresume/ats-resume-templates-benchmark) · [Kaggle](https://www.kaggle.com/datasets/prismresume/ats-resume-templates-and-parsing-benchmark) · [Zenodo CERN Archive (DOI)](https://doi.org/10.5281/zenodo.25314655)
 
 A clean, open-source collection of **single-column, ATS-safe resume templates** and practical formatting checklists — **no sign-up, no email wall, no watermark, MIT licensed**.
 
