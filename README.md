@@ -1,6 +1,9 @@
 # Free ATS-Friendly Resume Templates (DOCX, Markdown & Plain Text)
 
-> **Live Browser Tool (No Sign-Up, 100% Local)**: [Interactive ATS Bullet Linter, 60-Second Audit & 19 One-Click `.docx` Downloads →](https://poetsc.github.io/ats-resume-templates/)
+> **Live Browser Tools (No Sign-Up, Free)**:
+> - [Interactive ATS Bullet Linter & 19 One-Click `.docx` Downloads (GitHub Pages) →](https://poetsc.github.io/ats-resume-templates/)
+> - [Hugging Face Space: Live ATS Resume Linter Demo →](https://huggingface.co/spaces/prismresume/ats-resume-linter)
+> - [Open MIT Datasets: Hugging Face](https://huggingface.co/datasets/prismresume/ats-resume-templates-benchmark) · [Kaggle](https://www.kaggle.com/datasets/prismresume/ats-resume-templates-and-parsing-benchmark)
 
 A clean, open-source collection of **single-column, ATS-safe resume templates** and practical formatting checklists — **no sign-up, no email wall, no watermark, MIT licensed**.
 
