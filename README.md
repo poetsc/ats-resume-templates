@@ -99,6 +99,10 @@ If you prefer not to fight Word margins or want to sanity-check an exported PDF 
 
 *Note: No template or tool can guarantee passing a company's screening or landing an interview. Clean formatting simply ensures your real experience parses accurately and scans smoothly for human recruiters.*
 
+### Open-Source Ecosystem & Companion Tools
+
+- **保研 / 夏令营网申半自动填表（Chinese Grad-School Portal Helper）**：用本仓库单栏模板整理好简历与 PDF 附件后，如需批量填报多所高校的保研夏令营或预推免报名系统，可配合开源扩展 [解放 Liberation](https://github.com/qyx0509-sys/Liberation)（MIT 开源、本地优先、不上传数据、永久禁止自动提交）减少重复填表。
+
 ---
 
 ## License
