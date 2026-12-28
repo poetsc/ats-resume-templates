@@ -3,6 +3,8 @@
 [![DOI](https://zenodo.org/badge/github/1479071777.svg)](https://doi.org/10.5281/zenodo.25314655)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+**English** | [简体中文](README.zh-CN.md)
+
 > **Live Browser Tools (No Sign-Up, Free)**:
 > - [Interactive ATS Bullet Linter & 19 One-Click `.docx` Downloads (GitHub Pages) →](https://poetsc.github.io/ats-resume-templates/)
 > - [Hugging Face Space: Live ATS Resume Linter Demo →](https://huggingface.co/spaces/prismresume/ats-resume-linter)
@@ -101,7 +103,7 @@ If you prefer not to fight Word margins or want to sanity-check an exported PDF 
 
 ### Open-Source Ecosystem & Companion Tools
 
-- **保研 / 夏令营网申半自动填表（Chinese Grad-School Portal Helper）**：用本仓库单栏模板整理好简历与 PDF 附件后，如需批量填报多所高校的保研夏令营或预推免报名系统，可配合开源扩展 [解放 Liberation](https://github.com/qyx0509-sys/Liberation)（MIT 开源、本地优先、不上传数据、永久禁止自动提交）减少重复填表。
+- **Chinese Grad-School & Summer Camp Application Helper (Liberation)**: After preparing your clean single-column academic CV and PDF attachment from this repo, you can pair it with the MIT-licensed, local-first Chrome extension [Liberation](https://github.com/qyx0509-sys/Liberation) to semi-automatically fill repetitive university portal forms (runs locally with zero cloud upload and never auto-submits).
 
 ---
 
