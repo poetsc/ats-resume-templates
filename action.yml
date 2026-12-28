@@ -1,5 +1,5 @@
 name: "ATS Resume Linter"
-description: "Audit .docx, .pdf, or .md resumes for ATS parsing traps (textboxes, nested tables, header contact traps, AI paste artifacts) in CI."
+description: "Audit .docx/.pdf/.md resumes for ATS parsing traps and AI-hallucinated numeric metrics in CI."
 author: "poetsc"
 branding:
   icon: "check-circle"
