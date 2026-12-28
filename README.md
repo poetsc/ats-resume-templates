@@ -2,17 +2,48 @@
 
 [![DOI](https://zenodo.org/badge/github/1479071777.svg)](https://doi.org/10.5281/zenodo.25314655)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![ATS Linter](https://img.shields.io/badge/ATS_Linter-19%2F19_PASS-1F5A46)](BENCHMARK.md)
 
 **English** | [简体中文](README.zh-CN.md)
 
-> **Live Browser Tools (No Sign-Up, Free)**:
+A clean, open-source collection of **19 single-column, ATS-safe resume templates**, a **zero-dependency Python ATS linter**, and a **reproducible XML parsing benchmark** — **no sign-up, no email wall, no watermark, MIT licensed**.
+
+> **Live Browser Tools & Open Datasets (Free, No Sign-Up)**:
 > - [Interactive ATS Bullet Linter & 19 One-Click `.docx` Downloads (GitHub Pages) →](https://poetsc.github.io/ats-resume-templates/)
 > - [Hugging Face Space: Live ATS Resume Linter Demo →](https://huggingface.co/spaces/prismresume/ats-resume-linter)
 > - [Open MIT Datasets: Hugging Face](https://huggingface.co/datasets/prismresume/ats-resume-templates-benchmark) · [Kaggle](https://www.kaggle.com/datasets/prismresume/ats-resume-templates-and-parsing-benchmark) · [Zenodo CERN Archive (DOI)](https://doi.org/10.5281/zenodo.25314655)
 
-A clean, open-source collection of **single-column, ATS-safe resume templates** and practical formatting checklists — **no sign-up, no email wall, no watermark, MIT licensed**.
+![6 of 19 Single-Column ATS Resume Templates rendered from .docx](assets/templates-preview-grid.png)
 
 Every template in this repository is a complete, realistic filled-in example (never a blank frame or lorem ipsum) built around linear top-to-bottom reading order so standard applicant tracking systems (Workday, Greenhouse, Lever, Taleo, iCIMS) and human recruiters read your text cleanly.
+
+---
+
+## Why This Repo Exists: 14 / 20 Popular Free Templates Fail ATS Parsing
+
+We unpacked the OOXML (`word/document.xml`, `word/header*.xml`) and `pdftotext` output of 20 widely downloaded free Word resume templates: **70% broke ATS text extraction** due to floating text boxes (`w:txbxContent`), two-column sidebar tables, or header-trapped contact info.
+
+![What a Human Sees vs What ATS Extracts](assets/ats-xray-comparison.png)
+
+👉 Read the full reproducible teardown & dataset in **[`BENCHMARK.md`](BENCHMARK.md)** (and [`dataset/ats_parsing_pitfalls.jsonl`](dataset/ats_parsing_pitfalls.jsonl)).
+
+---
+
+## Local CLI ATS Linter (`scripts/ats_check.py`)
+
+Audit any `.docx` or `.pdf` resume locally in 1 second with **Python 3 standard library only** (zero `pip install`, 100% offline):
+
+![CLI ATS Linter Demo](assets/cli-demo.png)
+
+```bash
+# Check one resume or an entire folder of .docx / .pdf files
+python3 scripts/ats_check.py templates/docx/*.docx
+
+# Machine-readable JSON report (great for CI or personal resume git repos)
+python3 scripts/ats_check.py my-resume.docx --json
+```
+
+Detects real ATS parsing traps: Word floating text boxes (`w:txbxContent` / `v:textbox`), multi-column layout tables & nested tables, contact details trapped in headers/footers, floating anchors, missing standard headings, and (with `pdftotext`) image-only or broken-encoding PDFs.
 
 ---
 
@@ -44,11 +75,11 @@ Click any file below and hit **Download raw file**, or open it in Microsoft Word
 | **UX / Product Designer** | [`templates/docx/UX-Designer-Resume-Template-Product-Designer.docx`](templates/docx/UX-Designer-Resume-Template-Product-Designer.docx) | ATS-safe single-column UX resume with portfolio link, Figma & metrics |
 | **Mechanical Engineer (EIT)** | [`templates/docx/Engineering-Resume-Template-Mechanical.docx`](templates/docx/Engineering-Resume-Template-Mechanical.docx) | SolidWorks CAD, ASME Y14.5 GD&T, ANSYS FEA, DFM & BOM savings |
 
-Want all 50+ editable `.docx` tracks (including Full-Stack, UK CV, Travel ICU Nurse, Agile PM, Senior BI, SDR/BDR, Support Specialist, UX Researcher, Electrical/Civil PE, Cover Letters, and References Pages) or a browser editor where you can edit without signing up and export a watermark-free PDF with a free account?
-- **All Free Word `.docx` Packs (No Sign-Up)**: [prismresume.com/templates/free-download](https://prismresume.com/templates/free-download)
-- **Software Engineer `.docx` Pack**: [prismresume.com/templates/free-download/software-engineer-resume](https://prismresume.com/templates/free-download/software-engineer-resume)
-- **ATS Single-Column `.docx` Pack**: [prismresume.com/templates/free-download/ats-resume-template](https://prismresume.com/templates/free-download/ats-resume-template)
-- **Academic CV `.docx` Pack**: [prismresume.com/templates/free-download/academic-cv](https://prismresume.com/templates/free-download/academic-cv)
+Want all **90+ editable English `.docx` tracks** (Full-Stack, UK CV, Travel ICU Nurse, Agile PM, Senior BI, SDR/BDR, Electrical/Civil PE, Cover Letters, References)?
+- **All Free Word `.docx` Packs (No Sign-Up)**: [prismresume.com/templates/free-download](https://prismresume.com/go/gh?to=/templates/free-download)
+- **Software Engineer `.docx` Pack**: [prismresume.com/templates/free-download/software-engineer-resume](https://prismresume.com/go/gh?to=/templates/free-download/software-engineer-resume)
+- **ATS Single-Column `.docx` Pack**: [prismresume.com/templates/free-download/ats-resume-template](https://prismresume.com/go/gh?to=/templates/free-download/ats-resume-template)
+- **Academic CV `.docx` Pack**: [prismresume.com/templates/free-download/academic-cv](https://prismresume.com/go/gh?to=/templates/free-download/academic-cv)
 
 ### 2. Version-Controlled Markdown Templates (`.md`)
 
@@ -67,22 +98,6 @@ Clean ASCII layouts for legacy application portals that strip formatting:
 
 ---
 
-## Local CLI ATS Linter (`scripts/ats_check.py`)
-
-Audit any `.docx` or `.pdf` resume locally in 1 second with Python 3 standard library (zero pip installs):
-
-```bash
-# Check one resume or an entire folder of .docx / .pdf files
-python3 scripts/ats_check.py templates/docx/Software-Engineer-Resume-Template-New-Grad.docx
-
-# Machine-readable JSON report (great for CI or personal resume git repos)
-python3 scripts/ats_check.py my-resume.docx --json
-```
-
-Detects real ATS parsing traps: Word floating text boxes (`w:txbxContent` / `v:textbox`), multi-column layout tables & nested tables, contact details trapped in headers/footers, floating anchors, missing standard headings, and (with `pdftotext`) image-only or broken-encoding PDFs.
-
----
-
 ## Checklists & Rewrites
 
 - [`checklists/ats-60-second-audit.md`](checklists/ats-60-second-audit.md) — 60-second formatting sanity check (plain-text paste test, header traps, broken PDF line wraps, date/tense consistency)
@@ -90,14 +105,15 @@ Detects real ATS parsing traps: Word floating text boxes (`w:txbxContent` / `v:t
 
 ---
 
-## Free No-Sign-Up Companion Web Tools
+## Choose Your Workflow (Honest Comparison)
 
-If you prefer not to fight Word margins or want to sanity-check an exported PDF before applying:
+If you only apply to 1–3 roles and enjoy editing locally in Word or Git, **this open-source repo is all you need**. When you want faster layout control, browser-side format cleanup, or targeted tailoring across 20+ roles, our companion web tools pick up where local files get tedious:
 
-- **Paste Plain Text / Markdown → Formatted Resume**: [prismresume.com/paste](https://prismresume.com/paste) (edit & switch templates without an account; free account includes starter watermark-free PDF export)
-- **Check Formatting & Weak Bullets**: [prismresume.com/check](https://prismresume.com/check) (upload PDF or paste text, no sign-up)
-- **Convert PDF Resume to Clean Plain Text**: [prismresume.com/resume-to-plain-text](https://prismresume.com/resume-to-plain-text) (runs in browser, verify ATS reading order)
-- **Fit 1.2 Pages Onto One Page**: [prismresume.com/one-page-resume](https://prismresume.com/one-page-resume)
+| Workflow | Best For | Key Capabilities | Cost / Boundary |
+|---|---|---|---|
+| **1. This GitHub Repo (Local & Offline)** | Applying to 1–3 roles; developers who prefer Word/Git | 19 `.docx` + 5 `.md` + 2 `.txt` templates + offline Python ATS linter (`scripts/ats_check.py`) | **100% Free / MIT** |
+| **2. Free Browser Tools (No Sign-Up)** | Fixing dirty ChatGPT/LinkedIn/2-page resumes in seconds | [ATS Checker](https://prismresume.com/go/gh?to=/check), [Paste-to-Format](https://prismresume.com/go/gh?to=/paste), [LinkedIn PDF Cleanup](https://prismresume.com/go/gh?to=/linkedin-to-resume), [2-Page to 1-Page Trimmer](https://prismresume.com/go/gh?to=/one-page-resume), [No-Login Cover Letter](https://prismresume.com/go/gh?to=/cover-letter), [Plain-Text Cleaner](https://prismresume.com/go/gh?to=/resume-to-plain-text), [Chinese-to-US Red-Flag Audit](https://prismresume.com/go/gh?to=/chinese-resume-to-english) | **Free, no sign-up** (generous daily limits; free account includes starter PDF/Word export) |
+| **3. Full Visual Editor & Tailoring Suite** | Active job hunts (20+ roles) needing speed & zero-hallucination AI | 465 templates (incl. data-driven infographics), two-way auto-fit to 1 page, Fact-Guard AI rewrite (highlights unverified numbers), JD keyword & alias matching, resume-driven mock interviews, 7-column tracker | **One-time 7-Day / 90-Day Pass** (zero auto-renewal traps; see [Pricing](https://prismresume.com/go/gh?to=/pricing)) |
 
 *Note: No template or tool can guarantee passing a company's screening or landing an interview. Clean formatting simply ensures your real experience parses accurately and scans smoothly for human recruiters.*
 
@@ -107,6 +123,8 @@ If you prefer not to fight Word margins or want to sanity-check an exported PDF 
 
 ---
 
-## License
+## Contributing & License
 
-MIT License — free to use, modify, and share for personal or educational use. Contributions and new role tracks via pull request are welcome.
+Missing your role track (Rust, DevOps/SRE, Security, Quant, Product Manager)? PRs are very welcome — see **[`CONTRIBUTING.md`](CONTRIBUTING.md)** for the 2-minute checklist and `ats_check.py` verification step.
+
+MIT License — free to use, modify, and share for personal or educational use. If this repo saved you hours fighting Word margins, consider leaving a **★ Star** so other job seekers can find it!

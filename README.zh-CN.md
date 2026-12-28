@@ -2,17 +2,48 @@
 
 [![DOI](https://zenodo.org/badge/github/1479071777.svg)](https://doi.org/10.5281/zenodo.25314655)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![ATS Linter](https://img.shields.io/badge/ATS_Linter-19%2F19_PASS-1F5A46)](BENCHMARK.md)
 
 [English](README.md) | **简体中文**
+
+一套干净、开源的 **19 份单栏 ATS 安全简历模板**、**零依赖 Python 本地 ATS 静态体检脚本**与**可复现 OOXML 解析实测报告**——**免注册、无水印、无隐藏文本框、MIT 协议开源**。
 
 > **免登录在线工具与开源镜像**：
 > - [GitHub Pages 在线 ATS 规则自查与 19 份 `.docx` 一键下载 →](https://poetsc.github.io/ats-resume-templates/)
 > - [Hugging Face Space 在线纯文本 ATS Linter 演示 →](https://huggingface.co/spaces/prismresume/ats-resume-linter)
 > - [MIT 开源基准数据集：Hugging Face](https://huggingface.co/datasets/prismresume/ats-resume-templates-benchmark) · [Kaggle](https://www.kaggle.com/datasets/prismresume/ats-resume-templates-and-parsing-benchmark) · [Zenodo 学术 DOI](https://doi.org/10.5281/zenodo.25314655)
 
-一套干净、开源的**单栏 ATS 安全简历模板**与投前排版自查清单——**免注册、无水印、无隐藏文本框、MIT 协议开源**。
+![19 套免注册单栏 ATS 模板中的 6 套真实渲染效果](assets/templates-preview-grid.png)
 
-仓库里的每一份模板都是完整填好的真实岗位范例（不做空框架或占位乱码），统一采用从上到下的单栏线性阅读流，确保主流企业网申系统（ATS）与招聘官都能准确读取你的每一行经历。
+仓库里的每一份模板都是完整填好的真实岗位范例（不做空框架或占位乱码），统一采用从上到下的单栏线性阅读流，确保主流企业网申系统（北森、Moka、Workday、Greenhouse 等）与招聘官都能准确读取你的每一行经历。
+
+---
+
+## 为什么做这个仓库：实测 20 份热门免费模板，14 份机筛翻车
+
+我们拆包实测了全网 20 份热门免费 Word 简历模板的底层 XML（`word/document.xml`、`word/header*.xml`）和 `pdftotext` 文本层，发现 **70% 存在高危 ATS 解析陷阱**（隐藏浮动文本框 `w:txbxContent`、双栏排版表格错行、页眉吞掉手机号/邮箱）。
+
+![人类看到的双栏排版 vs ATS 机筛实际读出来的错行文本](assets/ats-xray-comparison.png)
+
+👉 查看完整可复现拆包报告与数据集：**[`BENCHMARK.md`](BENCHMARK.md)**（及 [`dataset/ats_parsing_pitfalls.jsonl`](dataset/ats_parsing_pitfalls.jsonl)）。
+
+---
+
+## 本地 Python 零依赖 ATS 静态检测脚本（`scripts/ats_check.py`）
+
+无需安装任何第三方 pip 依赖，100% 离线 1 秒扫描本地 `.docx` 或 `.pdf` 简历里的常见解析雷区：
+
+![CLI ATS 静态体检运行示例](assets/cli-demo.png)
+
+```bash
+# 检测本仓全部模板或你的单份简历
+python3 scripts/ats_check.py templates/docx/*.docx
+
+# 输出 JSON 报告（适合接入个人简历仓库的 CI 检查）
+python3 scripts/ats_check.py my-resume.docx --json
+```
+
+覆盖检查项：Word 浮动文本框（`w:txbxContent` / `v:textbox`）、多栏排版表格与嵌套表格、被吞掉的页眉页脚联系方式、浮动定位锚点、缺失标准模块标题，以及（配合 `pdftotext`）纯图片型或乱码 PDF 文本层。
 
 ---
 
@@ -44,10 +75,10 @@
 | **UX / 产品设计师** | [`templates/docx/UX-Designer-Resume-Template-Product-Designer.docx`](templates/docx/UX-Designer-Resume-Template-Product-Designer.docx) | 单栏 ATS 安全版式 + 作品集链接与业务指标 |
 | **机械工程师（EIT）** | [`templates/docx/Engineering-Resume-Template-Mechanical.docx`](templates/docx/Engineering-Resume-Template-Mechanical.docx) | SolidWorks、GD&T、仿真分析与 BOM 降本 |
 
-如果需要更多**中文岗位单栏模板（考研复试、春招实习、程序员、财会、国企/银行表格式等共 90+ 款免注册直下 `.docx`）**，可以直接访问国内站免费模板区：
-- **全部免注册无水印 Word 模板库**：[prismresume.cn/templates/free-download](https://prismresume.cn/templates/free-download)
-- **国企 / 银行 / 事业单位表格式 Word 模板**：[prismresume.cn/templates/free-download/table](https://prismresume.cn/templates/free-download/table)
-- **英文与海外 90+ 岗位 `.docx` 模板库**：[prismresume.com/templates/free-download](https://prismresume.com/templates/free-download)
+如果需要更多**中文岗位单栏模板（考研复试、春招实习、程序员、财会、国企/银行表格式等共 90+ 款免注册直下 `.docx`）**，可直接访问国内站免费模板区：
+- **全部免注册无水印 Word 模板库**：[prismresume.cn/templates/free-download](https://prismresume.cn/go/gh-cn?to=/templates/free-download)
+- **国企 / 银行 / 事业单位表格式 Word 模板**：[prismresume.cn/templates/free-download/table](https://prismresume.cn/go/gh-cn?to=/templates/free-download/table)
+- **海外英文 90+ 岗位 `.docx` 模板库**：[prismresume.com/templates/free-download](https://prismresume.com/go/gh?to=/templates/free-download)
 
 ### 2. Git 版本管理友好的 Markdown 模板（`.md`）
 
@@ -66,22 +97,6 @@
 
 ---
 
-## 本地 Python 零依赖 ATS 静态检测脚本（`scripts/ats_check.py`）
-
-无需安装任何第三方 pip 依赖，1 秒扫描本地 `.docx` 或 `.pdf` 简历里的常见解析雷区：
-
-```bash
-# 检测单份简历或整个目录
-python3 scripts/ats_check.py templates/docx/Software-Engineer-Resume-Template-New-Grad.docx
-
-# 输出 JSON 报告（适合接入个人简历仓库的 CI 检查）
-python3 scripts/ats_check.py my-resume.docx --json
-```
-
-覆盖检查项：Word 浮动文本框（`w:txbxContent` / `v:textbox`）、多栏排版表格与嵌套表格、被吞掉的页眉页脚联系方式、浮动定位锚点、缺失标准模块标题，以及（配合 `pdftotext`）纯图片型或乱码 PDF 文本层。
-
----
-
 ## 投前自查清单与改写示例
 
 - [`checklists/ats-60-second-audit.md`](checklists/ats-60-second-audit.md) — 60 秒格式排雷清单（纯文本全选粘贴测试、页眉陷阱、PDF 断行错乱、时间与时态一致性）
@@ -89,13 +104,15 @@ python3 scripts/ats_check.py my-resume.docx --json
 
 ---
 
-## 配套免费网页工具（免登录即可上手）
+## 怎么选最省心？（透明边界对照）
 
-如果不想在 Word 里反复折腾页边距，或者想在投递前顺手自检一遍导出的 PDF：
+如果你只投 1–3 家公司、且习惯在本地 Word/Git 手动排版，**直接用本开源仓就完全够用**。遇到不想调 Word 页边距、AI 改完满屏星号或春招高强度海投时，配套网页端可以无缝接力：
 
-- **AI / 纯文本一键直排成单栏 A4**：[prismresume.cn/paste](https://prismresume.cn/paste)（免登录粘贴预览与切模板；免费注册含初始无水印 PDF/Word 导出额度）
-- **免登录本地 ATS 规则体检**：[prismresume.cn/check](https://prismresume.cn/check)（上传 PDF 或粘贴文本 10 秒五维体检，免注册不限次）
-- **海外英文站免登工具箱**：[prismresume.com](https://prismresume.com)（含中转美式简历红旗诊断、LinkedIn PDF 清洗、两页压一页、免登求职信生成与纯文本洗版）
+| 方案 | 适合谁 | 核心能力 | 费用与免费边界 |
+|---|---|---|---|
+| **1. 本开源仓（纯本地离线）** | 只投少数岗位、习惯 Word / Git 掌控一切 | 19 套 `.docx` + 5 套 `.md` + 2 套 `.txt` + 离线 Python 检测脚本 `ats_check.py` | **100% 开源免费（MIT）** |
+| **2. 棱镜简历免登网页工具** | 不想折腾 Word 边距与 AI 脏粘贴，想 10 秒自检 | [免登 ATS 体检](https://prismresume.cn/go/gh-cn?to=/check)、[AI 文本一键排 A4](https://prismresume.cn/go/gh-cn?to=/paste)、[90+ 免费单栏 Word](https://prismresume.cn/go/gh-cn?to=/templates/free-download)、[自我评价生成器](https://prismresume.cn/go/gh-cn?to=/self-evaluation)、免费二维码 + 3 张图片作品 | **免登录直接用**（注册送 3 次 AI 与无水印初始导出，4 套经典模板免费导出） |
+| **3. 完整可视化编辑与春招套件** | 考研复试 / 春招冲刺 / 社招同时投 20+ 岗位 | 465 套模板（含 6 套数据驱动信息图、10 套国企表格）、双向一键铺满一页、防编造 Fact Guard 润色、[JD 截图匹配](https://prismresume.cn/go/gh-cn?to=/jd-match)、[真实简历 AI 模拟面试](https://prismresume.cn/go/gh-cn?to=/interview/intro)、7 列海投看板、[证件照先预览换底](https://prismresume.cn/go/gh-cn?to=/id-photo) | **无自动续费陷阱**（体验卡与 Pro 边界公开透明，详见 [定价页](https://prismresume.cn/go/gh-cn?to=/pricing)） |
 
 *说明：任何模板或工具都不能替代真实经历。干净的单栏格式与准确文本层只是帮你避免因为排版与解析失误被系统误伤。*
 
@@ -105,6 +122,8 @@ python3 scripts/ats_check.py my-resume.docx --json
 
 ---
 
-## 开源协议
+## 参与贡献与开源协议
 
-MIT License — 个人或教学场景均可自由使用、修改与分发，欢迎通过 Pull Request 补充更多岗位方向模板。
+想补充缺失岗位模板（Rust、Go、运维/SRE、测开、安全、产品、中文考研复试/国企表格）或新检测规则？欢迎提交 PR，规则与本地校验命令见 **[`CONTRIBUTING.md`](CONTRIBUTING.md)**。
+
+MIT License — 个人或教学场景均可自由使用、修改与分发。如果这个仓库帮你省掉了调 Word 页边距的时间，欢迎点个 **★ Star** 收藏，让更多正在求职的同学看到！
