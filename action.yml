@@ -1,0 +1,39 @@
+name: "ATS Resume Linter"
+description: "Audit .docx, .pdf, or .md resumes for ATS parsing traps (textboxes, nested tables, header contact traps, AI paste artifacts) in CI."
+author: "poetsc"
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  files:
+    description: "Space-separated resume file paths or directory to lint (e.g. 'resume.pdf' or 'templates/docx')."
+    required: true
+  fact-diff:
+    description: "Optional original resume path to run numeric Fact-Diff anti-hallucination check against."
+    required: false
+    default: ""
+  strict-facts:
+    description: "Fail the workflow if --fact-diff detects unverified numeric metrics ('true' or 'false')."
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Run ATS Resume Linter
+      shell: bash
+      run: |
+        ARGS=(${{ inputs.files }})
+        if [ -n "${{ inputs.fact-diff }}" ]; then
+          ARGS+=(--fact-diff "${{ inputs.fact-diff }}")
+        fi
+        if [ "${{ inputs.strict-facts }}" = "true" ]; then
+          ARGS+=(--strict-facts)
+        fi
+        python3 "${{ github.action_path }}/scripts/ats_check.py" "${ARGS[@]}"

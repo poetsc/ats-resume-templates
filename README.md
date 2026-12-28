@@ -29,21 +29,46 @@ We unpacked the OOXML (`word/document.xml`, `word/header*.xml`) and `pdftotext` 
 
 ---
 
-## Local CLI ATS Linter (`scripts/ats_check.py`)
+## Local CLI ATS Linter & Numeric Fact-Diff (`ats-resume-check`)
 
-Audit any `.docx` or `.pdf` resume locally in 1 second with **Python 3 standard library only** (zero `pip install`, 100% offline):
+Audit any `.docx`, `.pdf`, `.md`, or `.txt` resume locally in 1 second with **Python 3 standard library only** (zero runtime dependencies, 100% offline):
 
-![CLI ATS Linter Demo](assets/cli-demo.png)
+![CLI ATS Linter & Fact-Diff Demo](assets/cli-demo.png)
 
 ```bash
-# Check one resume or an entire folder of .docx / .pdf files
-python3 scripts/ats_check.py templates/docx/*.docx
+# Run directly with uvx (no clone required)
+uvx --from git+https://github.com/poetsc/ats-resume-templates ats-resume-check my-resume.docx
 
-# Machine-readable JSON report (great for CI or personal resume git repos)
-python3 scripts/ats_check.py my-resume.docx --json
+# Or run directly from a clone with Python 3 stdlib
+python3 scripts/ats_check.py templates/docx
+
+# Flag numeric metrics hallucinated during an AI rewrite (lightweight numeric Fact-Diff)
+python3 scripts/ats_check.py rewritten-resume.md --fact-diff original-resume.md --strict-facts
+
+# Machine-readable JSON report for CI pipelines
+python3 scripts/ats_check.py my-resume.pdf --json
 ```
 
-Detects real ATS parsing traps: Word floating text boxes (`w:txbxContent` / `v:textbox`), multi-column layout tables & nested tables, contact details trapped in headers/footers, floating anchors, missing standard headings, and (with `pdftotext`) image-only or broken-encoding PDFs.
+Detects real ATS & AI-editing traps: Word floating text boxes (`w:txbxContent` / `v:textbox`), multi-column layout tables & nested tables, contact info trapped in headers/footers, invisible Unicode zero-width characters (`U+200B`/`U+FEFF`), stray Markdown `**` markers, image-only or broken-encoding PDFs, and newly invented numeric claims in AI rewrites.
+
+### Use as a Claude Code / Cursor / Codex Agent Skill
+
+Give your coding agent strict local ATS linting + anti-hallucination Fact-Diff guardrails whenever it helps edit your resume:
+
+```bash
+git clone https://github.com/poetsc/ats-resume-templates.git /tmp/ats-resume-templates
+cp -r /tmp/ats-resume-templates/skills/ats-resume-audit ~/.claude/skills/ats-resume-audit
+```
+
+See [`skills/ats-resume-audit/SKILL.md`](skills/ats-resume-audit/SKILL.md) for the full 4-step workflow.
+
+### Use as a GitHub Action (CI for Version-Controlled Resumes)
+
+```yaml
+- uses: poetsc/ats-resume-templates@v2
+  with:
+    files: "resume.docx resume.pdf"
+```
 
 ---
 

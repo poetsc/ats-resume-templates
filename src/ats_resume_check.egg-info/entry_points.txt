@@ -1,0 +1,2 @@
+[console_scripts]
+ats-resume-check = ats_resume_check.cli:main

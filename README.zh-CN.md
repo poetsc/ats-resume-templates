@@ -29,21 +29,46 @@
 
 ---
 
-## 本地 Python 零依赖 ATS 静态检测脚本（`scripts/ats_check.py`）
+## 本地零依赖 ATS 静态体检与数字防编造核查（`ats-resume-check`）
 
-无需安装任何第三方 pip 依赖，100% 离线 1 秒扫描本地 `.docx` 或 `.pdf` 简历里的常见解析雷区：
+仅依赖 **Python 3 标准库**，100% 离线 1 秒扫描 `.docx` / `.pdf` / `.md` / `.txt` 简历里的机筛雷区与 AI 改写编造数字：
 
-![CLI ATS 静态体检运行示例](assets/cli-demo.png)
+![CLI ATS 静态体检与 Fact-Diff 运行示例](assets/cli-demo.png)
 
 ```bash
-# 检测本仓全部模板或你的单份简历
-python3 scripts/ats_check.py templates/docx/*.docx
+# 免克隆直接运行（需 uv）
+uvx --from git+https://github.com/poetsc/ats-resume-templates ats-resume-check my-resume.docx
 
-# 输出 JSON 报告（适合接入个人简历仓库的 CI 检查）
-python3 scripts/ats_check.py my-resume.docx --json
+# 或克隆后用纯 Python 3 直接跑
+python3 scripts/ats_check.py templates/docx
+
+# 对比原简历与 AI 改写稿，揪出大模型顺手编造的新增数字指标（轻量数字 Fact-Diff）
+python3 scripts/ats_check.py rewritten-resume.md --fact-diff original-resume.md --strict-facts
+
+# 输出 JSON 报告接入 CI
+python3 scripts/ats_check.py my-resume.pdf --json
 ```
 
-覆盖检查项：Word 浮动文本框（`w:txbxContent` / `v:textbox`）、多栏排版表格与嵌套表格、被吞掉的页眉页脚联系方式、浮动定位锚点、缺失标准模块标题，以及（配合 `pdftotext`）纯图片型或乱码 PDF 文本层。
+覆盖检查项：Word 浮动文本框（`w:txbxContent` / `v:textbox`）、多栏排版表格与嵌套表格、页眉页脚吞联系方式、AI 聊天复制带入的零宽不可见字符（`U+200B`/`U+FEFF`）与残留 `**` 星号、纯图片/乱码 PDF 文本层，以及 AI 改写新增的未核实数字指标。
+
+### 装进 Claude Code / Cursor / Codex 当求职 Skill 使用
+
+让 AI 编程助手帮你改简历时，自动先过本地 ATS 结构检查 + `--fact-diff` 防数字编造校验（零云端上传）：
+
+```bash
+git clone https://github.com/poetsc/ats-resume-templates.git /tmp/ats-resume-templates
+cp -r /tmp/ats-resume-templates/skills/ats-resume-audit ~/.claude/skills/ats-resume-audit
+```
+
+详见 [`skills/ats-resume-audit/SKILL.md`](skills/ats-resume-audit/SKILL.md)。
+
+### 接入 GitHub Actions（给 Git 托管简历加自动质检）
+
+```yaml
+- uses: poetsc/ats-resume-templates@v2
+  with:
+    files: "resume.docx resume.pdf"
+```
 
 ---
 
