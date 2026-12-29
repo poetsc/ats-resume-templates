@@ -50,7 +50,12 @@ STANDARD_SECTIONS = {
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(\+?\d[\d\s().-]{7,}\d)")
-ZERO_WIDTH_RE = re.compile(r"[\u200B-\u200D\uFEFF]")
+ZERO_WIDTH_RE = re.compile(r"[\u200B-\u200D\u2060\uFEFF]")
+NBSP_RE = re.compile(r"[\u00A0\u2007\u202F]")
+FULLWIDTH_PUNCT_RE = re.compile(r"[\u3001-\u3002\u3008-\u3011\uFF01-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65]")
+ASCII_ALNUM_RE = re.compile(r"[A-Za-z0-9]")
+STRAY_MD_ITALIC_RE = re.compile(r"(?<!\*)\*(?!\s)[^*\n]{1,80}(?<!\s)\*(?!\*)")
+STRAY_MD_BULLET_RE = re.compile(r"(?m)^[ \t]*\*[ \t]+\S")
 STRAY_MD_BOLD_RE = re.compile(r"\*\*[^*\n]{2,60}\*\*")
 
 # Lightweight numeric+unit matcher for Open-Core Fact-Diff (intentionally numeric-only)
@@ -123,22 +128,48 @@ def _check_text_artifacts(text: str, fmt: str, issues: List[Issue]) -> None:
             Issue(
                 severity="warn",
                 code="INVISIBLE_UNICODE_CHARS",
-                message=f"Found {zw_hits} invisible zero-width/BOM character(s) (common when copying from AI chats).",
-                fix="Strip U+200B..U+200D and U+FEFF so ATS keyword tokenizers do not split words.",
+                message=f"Found {zw_hits} invisible Unicode character(s) (zero-width space / word joiner / BOM).",
+                fix="Paste through plain text or strip zero-width characters so keywords are not split silently.",
+            )
+        )
+    nbsp_hits = len(NBSP_RE.findall(text))
+    if nbsp_hits > 0:
+        issues.append(
+            Issue(
+                severity="warn",
+                code="NON_BREAKING_SPACES",
+                message=f"Found {nbsp_hits} non-breaking space character(s) (U+00A0 / U+2007 / U+202F).",
+                fix="Replace non-breaking spaces with regular ASCII spaces so ATS tokenizers do not glue words together.",
+            )
+        )
+    fw_hits = 0
+    for line in text.splitlines():
+        if ASCII_ALNUM_RE.search(line):
+            fw_hits += len(FULLWIDTH_PUNCT_RE.findall(line))
+    if fw_hits > 0:
+        issues.append(
+            Issue(
+                severity="warn",
+                code="MIXED_FULLWIDTH_PUNCTUATION",
+                message=f"Found {fw_hits} full-width punctuation character(s) mixed with Latin letters or digits.",
+                fix="Replace full-width punctuation on English/numeric lines with standard ASCII punctuation.",
             )
         )
     if fmt in ("docx", "pdf", "txt"):
-        md_hits = len(STRAY_MD_BOLD_RE.findall(text))
+        bold_hits = len(STRAY_MD_BOLD_RE.findall(text))
+        stripped_bold = STRAY_MD_BOLD_RE.sub("", text)
+        italic_hits = len(STRAY_MD_ITALIC_RE.findall(stripped_bold))
+        bullet_hits = len(STRAY_MD_BULLET_RE.findall(text))
+        md_hits = bold_hits + italic_hits + bullet_hits
         if md_hits > 0:
             issues.append(
                 Issue(
                     severity="warn",
                     code="STRAY_MARKDOWN_MARKERS",
-                    message=f"Found {md_hits} raw Markdown **bold** marker(s) inside exported {fmt.upper()} text.",
-                    fix="Clean raw AI Markdown formatting before pasting into Word or exporting PDF.",
+                    message=f"Found {md_hits} raw Markdown marker(s) (**bold**, *italic*, or '* ' bullets) inside exported {fmt.upper()} text.",
+                    fix="Clean raw Markdown formatting before pasting into Word or exporting PDF.",
                 )
             )
-
 
 def _check_headings_and_length(text: str, issues: List[Issue]) -> int:
     words = len(re.findall(r"\S+", text))

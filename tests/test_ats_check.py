@@ -76,6 +76,39 @@ class TestAtsResumeCheck(unittest.TestCase):
             self.assertEqual(rc_warn, 0)
             self.assertEqual(rc_strict, 1)
 
+    def test_word_joiner_nbsp_mixed_fullwidth_and_stray_markdown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "artifacts.txt")
+            text = (
+                "Experience\nEducation\nSkills\n"
+                "Py\u2060thon\u00a03\u202f12\n"
+                "Skills\uff1a Python\uff0c Go\n"
+                "* Built *distributed* services\n"
+                + ("word " * 120)
+            )
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(text)
+            res = audit_file(p)
+            codes = {i["code"] for i in res["issues"]}
+            self.assertIn("INVISIBLE_UNICODE_CHARS", codes)
+            self.assertIn("NON_BREAKING_SPACES", codes)
+            self.assertIn("MIXED_FULLWIDTH_PUNCTUATION", codes)
+            self.assertIn("STRAY_MARKDOWN_MARKERS", codes)
+
+    def test_pure_cjk_lines_do_not_trigger_mixed_fullwidth(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "cjk.txt")
+            text = (
+                "工作经历\n教育背景\n专业技能\n"
+                "负责后端系统设计与性能优化，提升系统稳定性。\n"
+                + ("word " * 120)
+            )
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(text)
+            res = audit_file(p)
+            codes = {i["code"] for i in res["issues"]}
+            self.assertNotIn("MIXED_FULLWIDTH_PUNCTUATION", codes)
+
 
 if __name__ == "__main__":
     unittest.main()
