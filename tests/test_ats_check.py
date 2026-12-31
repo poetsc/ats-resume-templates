@@ -11,10 +11,10 @@ from ats_resume_check.cli import audit_file, diff_numeric_facts, main  # noqa: E
 
 
 class TestAtsResumeCheck(unittest.TestCase):
-    def test_all_19_repo_docx_templates_pass(self):
+    def test_all_repo_docx_templates_pass(self):
         docx_dir = os.path.join(REPO_ROOT, "templates", "docx")
         files = sorted(f for f in os.listdir(docx_dir) if f.endswith(".docx"))
-        self.assertEqual(len(files), 19)
+        self.assertEqual(len(files), 20)
         for name in files:
             res = audit_file(os.path.join(docx_dir, name))
             self.assertTrue(res["passed"], f"Template failed: {name} -> {res['issues']}")

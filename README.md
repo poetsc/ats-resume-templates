@@ -6,14 +6,14 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A clean, open-source collection of **19 single-column, ATS-safe resume templates**, a **zero-dependency Python ATS linter**, and a **reproducible XML parsing benchmark** — **no sign-up, no email wall, no watermark, MIT licensed**.
+A clean, open-source collection of **20 single-column, ATS-safe resume templates**, a **zero-dependency Python ATS linter**, and a **reproducible XML parsing benchmark** — **no sign-up, no email wall, no watermark, MIT licensed**.
 
 > **Live Browser Tools & Open Datasets (Free, No Sign-Up)**:
 > - [Interactive ATS Bullet Linter & 19 One-Click `.docx` Downloads (GitHub Pages) →](https://poetsc.github.io/ats-resume-templates/)
 > - [Hugging Face Space: Live ATS Resume Linter Demo →](https://huggingface.co/spaces/prismresume/ats-resume-linter)
 > - [Open MIT Datasets: Hugging Face](https://huggingface.co/datasets/prismresume/ats-resume-templates-benchmark) · [Kaggle](https://www.kaggle.com/datasets/prismresume/ats-resume-templates-and-parsing-benchmark) · [Zenodo CERN Archive (DOI)](https://doi.org/10.5281/zenodo.25314655)
 
-![6 of 19 Single-Column ATS Resume Templates rendered from .docx](assets/templates-preview-grid.png)
+![6 Single-Column ATS Resume Templates rendered from .docx](assets/templates-preview-grid.png)
 
 Every template in this repository is a complete, realistic filled-in example (never a blank frame or lorem ipsum) built around linear top-to-bottom reading order so standard applicant tracking systems (Workday, Greenhouse, Lever, Taleo, iCIMS) and human recruiters read your text cleanly.
 
@@ -85,6 +85,7 @@ Click any file below and hit **Download raw file**, or open it in Microsoft Word
 | **Software Engineer (Backend)** | [`templates/docx/Software-Engineer-Resume-Template-Backend.docx`](templates/docx/Software-Engineer-Resume-Template-Backend.docx) | Experienced backend / distributed systems engineers |
 | **Internship (No Experience)** | [`templates/docx/Internship-Resume-Template-No-Experience.docx`](templates/docx/Internship-Resume-Template-No-Experience.docx) | Undergrads using coursework, projects & campus orgs |
 | **Academic CV (PhD Application)** | [`templates/docx/Academic-CV-Template-PhD-Application.docx`](templates/docx/Academic-CV-Template-PhD-Application.docx) | Graduate school, PhD & research positions |
+| **Graduate Interview (Chinese)** | [`templates/docx/Academic-CV-Template-Graduate-Interview-ZH.docx`](templates/docx/Academic-CV-Template-Graduate-Interview-ZH.docx) | One-page A4 CV for postgraduate interviews and research summer camps |
 | **Academic CV (Postdoc / Faculty)** | [`templates/docx/Academic-CV-Template-Postdoc.docx`](templates/docx/Academic-CV-Template-Postdoc.docx) | Postdoctoral fellowships, grants, publications & teaching |
 | **Canadian Format Resume** | [`templates/docx/Canadian-Resume-Template-Classic.docx`](templates/docx/Canadian-Resume-Template-Classic.docx) | Toronto / Vancouver / Montréal / Ottawa norms (no photo, no SIN) |
 | **Registered Nurse (RN)** | [`templates/docx/Nursing-Resume-Template-Registered-Nurse.docx`](templates/docx/Nursing-Resume-Template-Registered-Nurse.docx) | Med-Surg / Telemetry RNs (licensure, ratios, EHRs up top) |
@@ -114,6 +115,7 @@ Ideal for developers who keep their resume in Git:
 - [`templates/markdown/new-grad-internship.md`](templates/markdown/new-grad-internship.md)
 - [`templates/markdown/academic-cv.md`](templates/markdown/academic-cv.md)
 - [`templates/markdown/bilingual-swe-zh-en.md`](templates/markdown/bilingual-swe-zh-en.md) *(Chinese / English bilingual SWE template)*
+- [`templates/markdown/graduate-interview-zh.md`](templates/markdown/graduate-interview-zh.md) *(Fictional spring 2026 example. For a summer camp application, omit the entrance exam scores and adjust the project dates.)*
 
 ### 3. Plain-Text Templates (`.txt`)
 
@@ -136,7 +138,7 @@ If you only apply to 1–3 roles and enjoy editing locally in Word or Git, **thi
 
 | Workflow | Best For | Key Capabilities | Cost / Boundary |
 |---|---|---|---|
-| **1. This GitHub Repo (Local & Offline)** | Applying to 1–3 roles; developers who prefer Word/Git | 19 `.docx` + 5 `.md` + 2 `.txt` templates + offline Python ATS linter (`scripts/ats_check.py`) | **100% Free / MIT** |
+| **1. This GitHub Repo (Local & Offline)** | Applying to 1–3 roles; developers who prefer Word/Git | 20 `.docx` + 6 `.md` + 2 `.txt` templates + offline Python ATS linter (`scripts/ats_check.py`) | **100% Free / MIT** |
 | **2. Free Browser Tools (No Sign-Up)** | Fixing dirty ChatGPT/LinkedIn/2-page resumes in seconds | [ATS Checker](https://prismresume.com/go/gh?to=/check), [Paste-to-Format](https://prismresume.com/go/gh?to=/paste), [LinkedIn PDF Cleanup](https://prismresume.com/go/gh?to=/linkedin-to-resume), [2-Page to 1-Page Trimmer](https://prismresume.com/go/gh?to=/one-page-resume), [No-Login Cover Letter](https://prismresume.com/go/gh?to=/cover-letter), [Plain-Text Cleaner](https://prismresume.com/go/gh?to=/resume-to-plain-text), [Chinese-to-US Red-Flag Audit](https://prismresume.com/go/gh?to=/chinese-resume-to-english) | **Free, no sign-up** (generous daily limits; free account includes starter PDF/Word export) |
 | **3. Full Visual Editor & Tailoring Suite** | Active job hunts (20+ roles) needing speed & zero-hallucination AI | 465 templates (incl. data-driven infographics), two-way auto-fit to 1 page, Fact-Guard AI rewrite (highlights unverified numbers), JD keyword & alias matching, resume-driven mock interviews, 7-column tracker | **One-time 7-Day / 90-Day Pass** (zero auto-renewal traps; see [Pricing](https://prismresume.com/go/gh?to=/pricing)) |
 
