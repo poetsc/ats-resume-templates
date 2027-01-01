@@ -6,14 +6,14 @@
 
 [English](README.md) | **简体中文**
 
-一套干净、开源的 **19 份单栏 ATS 安全简历模板**、**零依赖 Python 本地 ATS 静态体检脚本**与**可复现 OOXML 解析实测报告**——**免注册、无水印、无隐藏文本框、MIT 协议开源**。
+一套干净、开源的 **20 份单栏 ATS 安全简历模板**、**零依赖 Python 本地 ATS 静态体检脚本**与**可复现 OOXML 解析实测报告**——**免注册、无水印、无隐藏文本框、MIT 协议开源**。
 
 > **免登录在线工具与开源镜像**：
 > - [GitHub Pages 在线 ATS 规则自查与 19 份 `.docx` 一键下载 →](https://poetsc.github.io/ats-resume-templates/)
 > - [Hugging Face Space 在线纯文本 ATS Linter 演示 →](https://huggingface.co/spaces/prismresume/ats-resume-linter)
 > - [MIT 开源基准数据集：Hugging Face](https://huggingface.co/datasets/prismresume/ats-resume-templates-benchmark) · [Kaggle](https://www.kaggle.com/datasets/prismresume/ats-resume-templates-and-parsing-benchmark) · [Zenodo 学术 DOI](https://doi.org/10.5281/zenodo.25314655)
 
-![19 套免注册单栏 ATS 模板中的 6 套真实渲染效果](assets/templates-preview-grid.png)
+![6 套免注册单栏 ATS 模板的真实渲染效果](assets/templates-preview-grid.png)
 
 仓库里的每一份模板都是完整填好的真实岗位范例（不做空框架或占位乱码），统一采用从上到下的单栏线性阅读流，确保主流企业网申系统（北森、Moka、Workday、Greenhouse 等）与招聘官都能准确读取你的每一行经历。
 
@@ -85,6 +85,7 @@ cp -r /tmp/ats-resume-templates/skills/ats-resume-audit ~/.claude/skills/ats-res
 | **后端软件工程师** | [`templates/docx/Software-Engineer-Resume-Template-Backend.docx`](templates/docx/Software-Engineer-Resume-Template-Backend.docx) | 社招后端、分布式系统与基础设施研发 |
 | **零实习本科生** | [`templates/docx/Internship-Resume-Template-No-Experience.docx`](templates/docx/Internship-Resume-Template-No-Experience.docx) | 用课程项目、竞赛与校园经历填满单页 |
 | **学术 CV（硕博/读研申请）** | [`templates/docx/Academic-CV-Template-PhD-Application.docx`](templates/docx/Academic-CV-Template-PhD-Application.docx) | 研究生复试、博士申请与科研岗 |
+| **考研复试（中文单页）** | [`templates/docx/Academic-CV-Template-Graduate-Interview-ZH.docx`](templates/docx/Academic-CV-Template-Graduate-Interview-ZH.docx) | 考研复试、高校夏令营，适合 A4 黑白打印 |
 | **学术 CV（博后/教职）** | [`templates/docx/Academic-CV-Template-Postdoc.docx`](templates/docx/Academic-CV-Template-Postdoc.docx) | 博士后、基金课题、论文与教学经历 |
 | **加拿大求职规范** | [`templates/docx/Canadian-Resume-Template-Classic.docx`](templates/docx/Canadian-Resume-Template-Classic.docx) | 多伦多 / 温哥华 / 蒙特利尔规范（无照片、无隐私字段） |
 | **注册护士（RN）** | [`templates/docx/Nursing-Resume-Template-Registered-Nurse.docx`](templates/docx/Nursing-Resume-Template-Registered-Nurse.docx) | 临床护理、执业资质与病区指标置顶 |
@@ -109,6 +110,7 @@ cp -r /tmp/ats-resume-templates/skills/ats-resume-audit ~/.claude/skills/ats-res
 
 适合习惯用 Git 管理多版本简历的开发者：
 - [`templates/markdown/bilingual-swe-zh-en.md`](templates/markdown/bilingual-swe-zh-en.md)（中英双语程序员简历模板）
+- [`templates/markdown/graduate-interview-zh.md`](templates/markdown/graduate-interview-zh.md)（虚构的 2026 年春季复试示例。申请夏令营时可删去初试成绩，并按实际进度调整项目时间。）
 - [`templates/markdown/software-engineer.md`](templates/markdown/software-engineer.md)
 - [`templates/markdown/ats-classic.md`](templates/markdown/ats-classic.md)
 - [`templates/markdown/new-grad-internship.md`](templates/markdown/new-grad-internship.md)
@@ -135,7 +137,7 @@ cp -r /tmp/ats-resume-templates/skills/ats-resume-audit ~/.claude/skills/ats-res
 
 | 方案 | 适合谁 | 核心能力 | 费用与免费边界 |
 |---|---|---|---|
-| **1. 本开源仓（纯本地离线）** | 只投少数岗位、习惯 Word / Git 掌控一切 | 19 套 `.docx` + 5 套 `.md` + 2 套 `.txt` + 离线 Python 检测脚本 `ats_check.py` | **100% 开源免费（MIT）** |
+| **1. 本开源仓（纯本地离线）** | 只投少数岗位、习惯 Word / Git 掌控一切 | 20 套 `.docx` + 6 套 `.md` + 2 套 `.txt` + 离线 Python 检测脚本 `ats_check.py` | **100% 开源免费（MIT）** |
 | **2. 棱镜简历免登网页工具** | 不想折腾 Word 边距与 AI 脏粘贴，想 10 秒自检 | [免登 ATS 体检](https://prismresume.cn/go/gh-cn?to=/check)、[AI 文本一键排 A4](https://prismresume.cn/go/gh-cn?to=/paste)、[90+ 免费单栏 Word](https://prismresume.cn/go/gh-cn?to=/templates/free-download)、[自我评价生成器](https://prismresume.cn/go/gh-cn?to=/self-evaluation)、免费二维码 + 3 张图片作品 | **免登录直接用**（注册送 3 次 AI 与无水印初始导出，4 套经典模板免费导出） |
 | **3. 完整可视化编辑与春招套件** | 考研复试 / 春招冲刺 / 社招同时投 20+ 岗位 | 465 套模板（含 6 套数据驱动信息图、10 套国企表格）、双向一键铺满一页、防编造 Fact Guard 润色、[JD 截图匹配](https://prismresume.cn/go/gh-cn?to=/jd-match)、[真实简历 AI 模拟面试](https://prismresume.cn/go/gh-cn?to=/interview/intro)、7 列海投看板、[证件照先预览换底](https://prismresume.cn/go/gh-cn?to=/id-photo) | **无自动续费陷阱**（体验卡与 Pro 边界公开透明，详见 [定价页](https://prismresume.cn/go/gh-cn?to=/pricing)） |
 
